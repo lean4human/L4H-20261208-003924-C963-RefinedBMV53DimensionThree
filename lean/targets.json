@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-003924-C963-RefinedBMV53DimensionThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H,K$ be complex Hermitian $3\\times 3$ matrices. Let $\\mathcal W_{5,3}$ consist of the $\\binom{8}{3}=56$ ordered words with five first letters and three second letters. For $w\\in\\mathcal W_{5,3}$, evaluate $w(e^H,e^K)$ by substituting $e^H$ and $e^K$ for the first and second letters and multiplying in the order of the word. Is it always true that\n$$\n\\frac{1}{56}\\sum_{w\\in\\mathcal W_{5,3}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl(e^{5H+3K}\\bigr)?\n$$\nHere $\\operatorname{Tr}$ is the usual matrix trace. The average is real because word reversal pairs each trace with its complex conjugate. The right-hand trace is real because $5H+3K$ is Hermitian. Interchanging the two letters and $H,K$ gives the $(3,5)$ case.",
+          "title": "Refined Bessis–Moussa–Villani lower bound for five and three factors in dimension three",
+          "value": "This is one of the first three-dimensional cases beyond the total word length of seven in Hägele’s Theorem 1. It compares an eight-letter noncommutative average directly with the trace of the exponential of the weighted sum."
+        },
+        "zh": {
+          "statement": "设 $H,K$ 为复 Hermitian $3\\times 3$ 矩阵。令 $\\mathcal W_{5,3}$ 为恰含五个第一字母和三个第二字母的 $\\binom{8}{3}=56$ 个有序词。对每个 $w\\in\\mathcal W_{5,3}$，将第一、第二字母分别替换成 $e^H$、$e^K$，依词中的顺序相乘，得到 $w(e^H,e^K)$。问是否总有\n$$\n\\frac{1}{56}\\sum_{w\\in\\mathcal W_{5,3}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl(e^{5H+3K}\\bigr)?\n$$\n这里 $\\operatorname{Tr}$ 是通常的矩阵迹。反转词序会将各项的迹变为其复共轭，因此平均迹为实数。$5H+3K$ 是 Hermitian 矩阵，故右侧的迹也是实数。交换两个字母及 $H,K$ 即得到 $(3,5)$ 情形。",
+          "title": "精细 Bessis–Moussa–Villani 猜想的三维下界（五个与三个因子）",
+          "value": "这是 Hägele 的 Theorem 1 所覆盖的总词长七之后最早的三维情形之一，直接比较八字母的非交换词平均迹与加权和的指数迹。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "Equation (1) and (Lₙ,ₘ), p. 2. Theorem 1, p. 2. Lemma 1, p. 3. §7(ii–iii), p. 8.",
+        "path": "README.md",
+        "prior_credit": "Hägele states the lower bound and identifies (5,3) and (3,5) in dimension three as uncovered in v1. Wenlin Zhang (AlyciaBHZ), trureturing PR #32670, proved the three-dimensional exponential comparison and the stronger positive-semidefinite product comparison for (5,3), (6,3), and (7,3). RefinedBMV.DimThree.exponential_bound at the cited revision answers this target at p = 5. The date of the first proposal of this particular case remains unverified.",
+        "revision": "f084b50958643af158c9b5c06eba7097bc1823ca",
+        "sha256": "8d735ff17acf21279d9261ba70ac0dde1d4b53a5664c668e8b986d86476bf51c"
+      },
+      "state": "preparing",
+      "target_digest": "178f1c760eefff90a5f0012505de0f4eceec10c3a1279fdafc144a9ff9201b1a"
+    }
+  }
 }
