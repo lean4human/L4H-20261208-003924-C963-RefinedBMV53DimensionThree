@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and repeated eigenvalues are permitted.",
+      "clause": "domain",
+      "conclusion": "The lower bound holds with these inputs.",
+      "definitions": "RefinedBMV53.Mat abbreviates Matrix (Fin 3) (Fin 3) ℂ.",
+      "dependencies": "Mathlib Matrix on Fin 3 and its IsHermitian predicate supply the common domain and its two hypotheses.",
+      "hypotheses": "Both inputs satisfy Mathlib's IsHermitian condition, which says the conjugate transpose fixes each matrix.",
+      "nonvacuity": "H=K=0 satisfies both hypotheses.",
+      "quantifiers": "Every ordered pair H and K of matrices with the fixed common size three.",
+      "scope_and_credit": "Hägele (Lₙ,ₘ) and §7(iii), with d=3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recursion handles an exhausted count by prepending only the other letter.",
+      "clause": "word-counts",
+      "conclusion": "The trace sum is normalized by binom(8,3)=56.",
+      "definitions": "The recursion splits by the first Boolean letter, removing it from the corresponding count. The branches are disjoint, with the empty word at counts (0,0).",
+      "dependencies": "Local RefinedBMV53.words and meanTrace.",
+      "hypotheses": "The first count is five and the second is three.",
+      "nonvacuity": "There are 56 words, including the word with all five first letters before the three second letters.",
+      "quantifiers": "All ordered words with these counts, each once.",
+      "scope_and_credit": "Hägele's Aₙ,ₘ preceding equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty suffix multiplies by the identity.",
+      "clause": "word-evaluation",
+      "conclusion": "Each ordered matrix product contributes its ordinary trace.",
+      "definitions": "true substitutes exp H and false substitutes exp K. Recursion left-multiplies the leading factor and starts from the identity on the empty suffix.",
+      "dependencies": "Local RefinedBMV53.evalWord, Mathlib multiplication, trace and exp.",
+      "hypotheses": "H and K are the matrices from the universal quantifier.",
+      "nonvacuity": "The first-five word evaluates to (exp H)^5 (exp K)^3.",
+      "quantifiers": "Each word is evaluated at the same matrix pair.",
+      "scope_and_credit": "Hägele's definition of Sₙ₊ₘ,ₘ and Aₙ,ₘ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The commuting case gives equality, including H=K=0.",
+      "clause": "lower-inequality",
+      "conclusion": "The exponential trace is bounded above by the word mean.",
+      "definitions": "The right side of the source inequality is the trace of the exponential of the weighted sum. Lean writes it on the left of ≤. Reversal makes the mean real and Hermiticity makes the exponential trace real.",
+      "dependencies": "Mathlib real scalar multiplication, exp, trace and Complex.re, with the local word mean.",
+      "hypotheses": "H and K are Hermitian. No commutation or spectral restrictions are imposed.",
+      "nonvacuity": "The target compares two functions on all Hermitian pairs, including noncommuting pairs.",
+      "quantifiers": "The inequality is required for every Hermitian pair at the fixed dimension and counts.",
+      "scope_and_credit": "Hägele (Lₙ,ₘ), §7(ii–iii). Zhang's fixed DimThree.exponential_bound at p=5 proves this direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Normalization is 56 in both orders, since binom(8,3)=binom(8,5).",
+      "clause": "swap-symmetry",
+      "conclusion": "The averages agree after the swap and 5K+3H=3H+5K, proving the mirror inequality.",
+      "definitions": "Complement each Boolean letter and swap its substituted matrix. This is an involution between the (5,3) and (3,5) word lists and preserves the product in its written order.",
+      "dependencies": "Hägele Lemma 1 and add_comm. The symmetry is independent of the source of the inequality proof.",
+      "hypotheses": "The two Hermitian hypotheses are symmetric under exchange.",
+      "nonvacuity": "The exchange works for every input, including distinct noncommuting Hermitian pairs.",
+      "quantifiers": "Universal H,K allow the instance at (K,H).",
+      "scope_and_credit": "Hägele's Lemma 1 identifies the two listings in §7(iii) as equivalent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d27f1b00a414eb5b46d073c528c50add9b0a88a55938bb61e9951db0622de5d",
+  "repository": "lean4human/L4H-20261208-003924-C963-RefinedBMV53DimensionThree",
+  "reviewer_operation": "site-review-uQqfhcFVwHW7HoHYX9jKNRmj_hs8Bh4JW9-kBZ3QdB4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation (1) and (Lₙ,ₘ) give the full lower inequality. Theorem 1 covers d=3 through total length seven when both counts exceed two. Section 7(ii) explains the sufficient PSD product comparison and leaves n ≥ 5 untreated. Section 7(iii) explicitly lists (5,3) and (3,5) among the first uncovered size-three cases. Lemma 1 gives their exact equivalence. All hypotheses, definitions, and the inequality in the selected instance are present in both languages and in the frozen Lean target.",
+  "source_digest": "8d735ff17acf21279d9261ba70ac0dde1d4b53a5664c668e8b986d86476bf51c",
+  "target_id": "proposition"
+}

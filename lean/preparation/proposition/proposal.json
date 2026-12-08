@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H,K$ be complex Hermitian $3\\times 3$ matrices.",
+      "id": "domain",
+      "lean_fragment": "∀ H K : RefinedBMV53.Mat, H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{5,3}$ consist of the $\\binom{8}{3}=56$ ordered words with five first letters and three second letters.",
+      "id": "word-counts",
+      "lean_fragment": "((words 5 3).map (fun w ↦ Matrix.trace (evalWord A B w))).sum / 56",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "evaluate $w(e^H,e^K)$ by substituting $e^H$ and $e^K$ for the first and second letters and multiplying in the order of the word.",
+      "id": "word-evaluation",
+      "lean_fragment": "  | [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{56}\\sum_{w\\in\\mathcal W_{5,3}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl(e^{5H+3K}\\bigr)?",
+      "id": "lower-inequality",
+      "lean_fragment": "    (Matrix.trace (NormedSpace.exp ((5 : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (RefinedBMV53.meanTrace (NormedSpace.exp H) (NormedSpace.exp K)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interchanging the two letters and $H,K$ gives the $(3,5)$ case.",
+      "id": "swap-symmetry",
+      "lean_fragment": "    (Matrix.trace (NormedSpace.exp ((5 : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (RefinedBMV53.meanTrace (NormedSpace.exp H) (NormedSpace.exp K)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f084b50958643af158c9b5c06eba7097bc1823ca",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives the lower inequality for every complex Hermitian size-three pair with word counts (5,3). Exchanging the two letters and the two matrices gives (3,5), by Lemma 1.",
+      "credit": "Daniel Hägele identifies this case in arXiv:2611.00129v1, §7(iii). Wenlin Zhang (AlyciaBHZ) proved the three-dimensional case in trureturing PR #32670. The verified source declaration at the cited revision is RefinedBMV.DimThree.exponential_bound with p = 5. The first proposal date for this particular case remains unverified.",
+      "motivation": "The refined Bessis–Moussa–Villani conjecture compares the trace of a weighted matrix exponential with a normalized sum of noncommuting word traces. This is an eight-letter case explicitly identified in Hägele's §7(iii).",
+      "statement": "Let $H,K$ be complex Hermitian $3\\times 3$ matrices. Let $\\mathcal W_{5,3}$ consist of the $\\binom{8}{3}=56$ ordered words with five first letters and three second letters. For $w\\in\\mathcal W_{5,3}$, evaluate $w(e^H,e^K)$ by substituting $e^H$ and $e^K$ for the first and second letters and multiplying in the order of the word. Is it always true that\n$$\n\\frac{1}{56}\\sum_{w\\in\\mathcal W_{5,3}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl(e^{5H+3K}\\bigr)?\n$$\nHere $\\operatorname{Tr}$ is the usual matrix trace. The average is real because word reversal pairs each trace with its complex conjugate. The right-hand trace is real because $5H+3K$ is Hermitian. Interchanging the two letters and $H,K$ gives the $(3,5)$ case.",
+      "title": "Refined Bessis–Moussa–Villani lower bound for five and three factors in dimension three"
+    },
+    "zh": {
+      "contribution": "冻结命题保留任意复 Hermitian 三阶矩阵对在 (5,3) 词数下的完整下界。依 Lemma 1 同时交换两个字母及矩阵，即得 (3,5)。",
+      "credit": "Daniel Hägele 在 arXiv:2611.00129v1 §7(iii) 列出本情形。Wenlin Zhang（AlyciaBHZ）在 trureturing PR #32670 证明三维情形，固定版本的声明为 RefinedBMV.DimThree.exponential_bound，取 p = 5。这一特例最早提出的日期仍待考。",
+      "motivation": "精细 Bessis–Moussa–Villani 猜想比较加权矩阵指数的迹与非交换有序词的平均迹。Hägele 在 §7(iii) 明确列出这个八字母的三维情形。",
+      "statement": "设 $H,K$ 为复 Hermitian $3\\times 3$ 矩阵。令 $\\mathcal W_{5,3}$ 为恰含五个第一字母和三个第二字母的 $\\binom{8}{3}=56$ 个有序词。对每个 $w\\in\\mathcal W_{5,3}$，将第一、第二字母分别替换成 $e^H$、$e^K$，依词中的顺序相乘，得到 $w(e^H,e^K)$。问是否总有\n$$\n\\frac{1}{56}\\sum_{w\\in\\mathcal W_{5,3}}\\operatorname{Tr}\\bigl(w(e^H,e^K)\\bigr)\n\\ \\ge\\ \\operatorname{Tr}\\bigl(e^{5H+3K}\\bigr)?\n$$\n这里 $\\operatorname{Tr}$ 是通常的矩阵迹。反转词序会将各项的迹变为其复共轭，因此平均迹为实数。$5H+3K$ 是 Hermitian 矩阵，故右侧的迹也是实数。交换两个字母及 $H,K$ 即得到 $(3,5)$ 情形。",
+      "title": "精细 Bessis–Moussa–Villani 猜想的三维下界（五个与三个因子）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-003924-C963-RefinedBMV53DimensionThree",
+  "review_scope": {
+    "boundary_cases": "Zero matrices, repeated eigenvalues, commuting and noncommuting inputs are included. Commuting inputs give equality. The word count is the positive constant binom(8,3)=56.",
+    "correspondence": {
+      "conclusion": "The real part of the trace of exp(5H+3K) is at most the real part of the 56-word mean.",
+      "correspondence": "Both bilingual statements encode the same quantifiers, word evaluation, normalization and lower inequality. Reversal conjugates expanded word traces, so their average is real. The exponential of the weighted Hermitian sum is Hermitian and has real trace.",
+      "definitions": "Matrix (Fin 3) (Fin 3) ℂ, Mathlib IsHermitian, NormedSpace.exp, Matrix.trace, ordered Boolean words and their sum divided by 56.",
+      "hypotheses": "All complex Hermitian H and K of common size three. The fixed multiplicities are five for exp H and three for exp K. There is no additional hypothesis on the pair.",
+      "reviewer": "site-review-uQqfhcFVwHW7HoHYX9jKNRmj_hs8Bh4JW9-kBZ3QdB4",
+      "scope": "Section 7(iii)'s size-three (5,3) instance of (Lₙ,ₘ), with (3,5) obtained by Lemma 1. Theorem 1's listed cases exclude this instance. The product comparison (E₅,₃) is a stronger sufficient result via Lemma 2.",
+      "source_statement": "Hägele, arXiv:2611.00129v1, p. 2 equation (1) and (Lₙ,ₘ), p. 3 Lemma 1 and p. 8 §7(ii–iii). Set d=3, n=5, m=3."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.Order and Mathlib.Analysis.Normed.Algebra.Exponential. Its word recursion and average are defined locally. The independent proof adapter cites trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "domains": "The field is ℂ, the common index set is Fin 3, and the scalars 5 and 3 in the exponent act over ℝ.",
+    "nonvacuity": "For H=K=0, the average and the trace of the weighted exponential both equal 3. Hermitian pairs with noncommuting matrices are also quantified.",
+    "preparer": "site-publication-f084b50958643af158c9b5c06eba7097bc1823ca",
+    "reviewer": "site-review-uQqfhcFVwHW7HoHYX9jKNRmj_hs8Bh4JW9-kBZ3QdB4",
+    "source_sha256": "8d735ff17acf21279d9261ba70ac0dde1d4b53a5664c668e8b986d86476bf51c",
+    "target_digest": "178f1c760eefff90a5f0012505de0f4eceec10c3a1279fdafc144a9ff9201b1a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "Equation (1) and (Lₙ,ₘ), p. 2. Theorem 1, p. 2. Lemma 1, p. 3. §7(ii–iii), p. 8.",
+    "path": "README.md",
+    "prior_credit": "Hägele states the lower bound and identifies (5,3) and (3,5) in dimension three as uncovered in v1. Wenlin Zhang (AlyciaBHZ), trureturing PR #32670, proved the three-dimensional exponential comparison and the stronger positive-semidefinite product comparison for (5,3), (6,3), and (7,3). RefinedBMV.DimThree.exponential_bound at the cited revision answers this target at p = 5. The date of the first proposal of this particular case remains unverified.",
+    "revision": "f084b50958643af158c9b5c06eba7097bc1823ca",
+    "sha256": "8d735ff17acf21279d9261ba70ac0dde1d4b53a5664c668e8b986d86476bf51c"
+  },
+  "source_digest": "8d735ff17acf21279d9261ba70ac0dde1d4b53a5664c668e8b986d86476bf51c",
+  "sources": {
+    "README.md": {
+      "sha256": "8d735ff17acf21279d9261ba70ac0dde1d4b53a5664c668e8b986d86476bf51c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.Normed.Algebra.Exponential\n\n/- Word enumeration and evaluation adapted from the Apache-2.0 trureturing module\n   RefinedBMVWords at 5946c2135a8058501e3e5253290a7f766ae1443c. -/\n\nabbrev RefinedBMV53.Mat := Matrix (Fin 3) (Fin 3) ℂ\n\n/-- Enumerate the words with the given numbers of first and second letters. -/\ndef RefinedBMV53.words : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (words 0 b).map (false :: ·)\n  | a + 1, 0 => (words a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (words a (b + 1)).map (true :: ·) ++\n      (words (a + 1) b).map (false :: ·)\n\n/-- Evaluate the word in its written order, with `true` denoting the first factor. -/\ndef RefinedBMV53.evalWord (A B : RefinedBMV53.Mat) : List Bool → RefinedBMV53.Mat\n  | [] => 1\n  | true :: w => A * evalWord A B w\n  | false :: w => B * evalWord A B w\n\n/-- The average trace over the words with five first and three second factors. -/\nnoncomputable def RefinedBMV53.meanTrace (A B : RefinedBMV53.Mat) : ℂ :=\n  ((words 5 3).map (fun w ↦ Matrix.trace (evalWord A B w))).sum / 56\n\n/-- Hägele's refined Bessis–Moussa–Villani lower bound for five and three factors in dimension three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ H K : RefinedBMV53.Mat, H.IsHermitian → K.IsHermitian →\n    (Matrix.trace (NormedSpace.exp ((5 : ℝ) • H + (3 : ℝ) • K))).re ≤\n      (RefinedBMV53.meanTrace (NormedSpace.exp H) (NormedSpace.exp K)).re\n",
+    "state": "preparing",
+    "target_digest": "178f1c760eefff90a5f0012505de0f4eceec10c3a1279fdafc144a9ff9201b1a"
+  },
+  "target_id": "proposition"
+}
