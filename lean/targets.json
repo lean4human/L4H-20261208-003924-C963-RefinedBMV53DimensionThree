@@ -24,6 +24,30 @@
           "value": "这是 Hägele 的 Theorem 1 所覆盖的总词长七之后最早的三维情形之一，直接比较八字母的非交换词平均迹与加权和的指数迹。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero matrices, repeated eigenvalues, commuting and noncommuting inputs are included. Commuting inputs give equality. The word count is the positive constant binom(8,3)=56.",
+        "correspondence": {
+          "conclusion": "The real part of the trace of exp(5H+3K) is at most the real part of the 56-word mean.",
+          "correspondence": "Both bilingual statements encode the same quantifiers, word evaluation, normalization and lower inequality. Reversal conjugates expanded word traces, so their average is real. The exponential of the weighted Hermitian sum is Hermitian and has real trace.",
+          "definitions": "Matrix (Fin 3) (Fin 3) ℂ, Mathlib IsHermitian, NormedSpace.exp, Matrix.trace, ordered Boolean words and their sum divided by 56.",
+          "hypotheses": "All complex Hermitian H and K of common size three. The fixed multiplicities are five for exp H and three for exp K. There is no additional hypothesis on the pair.",
+          "reviewer": "site-review-uQqfhcFVwHW7HoHYX9jKNRmj_hs8Bh4JW9-kBZ3QdB4",
+          "scope": "Section 7(iii)'s size-three (5,3) instance of (Lₙ,ₘ), with (3,5) obtained by Lemma 1. Theorem 1's listed cases exclude this instance. The product comparison (E₅,₃) is a stronger sufficient result via Lemma 2.",
+          "source_statement": "Hägele, arXiv:2611.00129v1, p. 2 equation (1) and (Lₙ,ₘ), p. 3 Lemma 1 and p. 8 §7(ii–iii). Set d=3, n=5, m=3."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.Matrix.Order and Mathlib.Analysis.Normed.Algebra.Exponential. Its word recursion and average are defined locally. The independent proof adapter cites trureturing commit 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "domains": "The field is ℂ, the common index set is Fin 3, and the scalars 5 and 3 in the exponent act over ℝ.",
+        "evidence": {
+          "audit_sha256": "79ee3e36724afb362b49ccb988264156d9eb0e904e1f2cdc055766778aea898d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d27f1b00a414eb5b46d073c528c50add9b0a88a55938bb61e9951db0622de5d"
+        },
+        "nonvacuity": "For H=K=0, the average and the trace of the weighted exponential both equal 3. Hermitian pairs with noncommuting matrices are also quantified.",
+        "preparer": "site-publication-f084b50958643af158c9b5c06eba7097bc1823ca",
+        "reviewer": "site-review-uQqfhcFVwHW7HoHYX9jKNRmj_hs8Bh4JW9-kBZ3QdB4",
+        "source_sha256": "8d735ff17acf21279d9261ba70ac0dde1d4b53a5664c668e8b986d86476bf51c",
+        "target_digest": "178f1c760eefff90a5f0012505de0f4eceec10c3a1279fdafc144a9ff9201b1a"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "f084b50958643af158c9b5c06eba7097bc1823ca",
         "sha256": "8d735ff17acf21279d9261ba70ac0dde1d4b53a5664c668e8b986d86476bf51c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "178f1c760eefff90a5f0012505de0f4eceec10c3a1279fdafc144a9ff9201b1a"
     }
   }
